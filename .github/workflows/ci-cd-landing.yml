@@ -10,27 +10,27 @@ permissions:
 
 jobs:
   build:
-
-    # Levanta runer
     runs-on: ubuntu-latest
-    # Descarga e instala python
+
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python 3.10
-      uses: actions/setup-python@v3
-      with:
-        python-version: "3.14"
+      - uses: actions/checkout@v4
 
-    - name: Install dependencies
-      run: pip install -r requirements.txt
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-    #Bloque de pruebas automatizadas
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-    - name: Construir imagen de docker
-      run: docker build -t ghcr.io/byronmoreno/ci-cd-cuarto-a:1.0.0 .
-    
-    - name: Login en GHCR
-      run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - name: Verificar sintaxis
+        run: python -m py_compile app.py
 
-    - name: Subir la imagen, publicar la imagen creada
-      run: docker push ghcr.io/byronmoreno/ci-cd-cuarto-a:1.0.0
+      - name: Construir imagen de docker
+        run: docker build -t ghcr.io/evelyn0808/ci-cuarto-a-ayo-evelyn:1.0.0 .
+
+      - name: Login en GHCR
+        run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Subir la imagen, publicar la imagen creada
+        run: docker push ghcr.io/evelyn0808/ci-cuarto-a-ayo-evelyn:1.0.0
