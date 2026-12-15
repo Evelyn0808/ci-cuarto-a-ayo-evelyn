@@ -27,13 +27,13 @@ jobs:
       # Bloque de pruebas automatizadas
 
       - name: Construir imagen de docker
-        run: docker build -t ghcr.io/evelynayo0808/ci-cd-cuarto-a:1.0.0 .
+        run: docker build -t ghcr.io/evelyn0808/ci-cd-cuarto-a:1.0.0 .
 
       - name: Login en GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       - name: Subir la imagen, publicar la imagen creada 1
-        run: docker push ghcr.io/evelynayo0808/ci-cd-cuarto-a:1.0.0
+        run: docker push ghcr.io/evelyn0808/ci-cd-cuarto-a:1.0.0
 
       - name: Probar conexion ssh
         uses: appleboy/ssh-action@v1
