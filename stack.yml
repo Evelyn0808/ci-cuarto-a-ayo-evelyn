@@ -8,3 +8,19 @@ services:
     deploy:
       replicas: 1
       labels:
+     - "traefik.enable=true"
+        - "traefik.http.routers.evelyn.entrypoints=http"
+        - "traefik.http.routers.evelyn.rule=Host(`evelyn.evelyn.com`)"
+        - "traefik.http.middlewares.evelyn-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.evelyn.middlewares=evelyn-https-redirect"
+        - "traefik.http.routers.evelyn-secure.entrypoints=https"
+        - "traefik.http.routers.evelyn-secure.rule=Host(`evelyn.evelyn.com`)"
+        - "traefik.http.routers.evelyn-secure.tls=true"
+        - "traefik.http.routers.evelyn-secure.tls.certresolver=http"
+        - "traefik.http.routers.evelyn-secure.service=evelyn"
+        - "traefik.http.services.evelyn.loadbalancer.server.port=5000"
+        - "traefik.docker.network=traefik-public"
+
+  networks:
+  traefik-public:
+    external: true

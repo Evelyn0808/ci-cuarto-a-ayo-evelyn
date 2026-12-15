@@ -55,3 +55,16 @@ jobs:
           port: ${{ secrets.VPS_PORT }}
           source: "Dockerfile,requirements.txt"
           target: "/home/${{ secrets.VPS_USER }}/python"
+
+      - name: Desplegar servicios
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          password: ${{ secrets.PASSWOR_USER }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            echo "Desplegando los servicios"
+            cd ~/python
+            docker pull ghcr.io/evelyn0808/ci-cd-cuarto-a:1.0.0
+            docker stack deploy -c stack.yml cuartoa
