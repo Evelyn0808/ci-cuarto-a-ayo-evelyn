@@ -66,5 +66,6 @@ jobs:
           script: |
             echo "Desplegando los servicios"
             cd ~/python
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u evelyn0808 --password-stdin
             docker pull ghcr.io/evelyn0808/ci-cd-cuarto-a:1.0.0
             docker stack deploy -c stack.yml cuartoa

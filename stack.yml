@@ -3,8 +3,8 @@ version: '3.9'
 services:
   evelyn:
     image: ghcr.io/evelyn0808/ci-cd-cuarto-a:1.0.0
-    network:
-      - nombre_red
+    networkS:
+      - traefik-public
     deploy:
       replicas: 1
       labels:
